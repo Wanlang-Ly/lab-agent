@@ -1,0 +1,30 @@
+# ===== 依赖与本机运行环境（不提交） =====
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+dist/
+.vite/
+
+# ===== 环境变量与密钥（绝不提交） =====
+.env
+.env.*
+!.env.example
+
+# ===== 用户上传的文件（含个人照片，不提交） =====
+backend/uploads/
+
+# ===== 本地生成的向量索引（可由知识库重新生成） =====
+backend/data/chroma/
+
+# ===== 日志 =====
+*.log
+logs/
+
+# ===== 编辑器与系统文件 =====
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

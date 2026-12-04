@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "element-plus": "^2.14.7",
+    "install": "^0.13.0"
+  }
+}
