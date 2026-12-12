@@ -9,7 +9,7 @@ from app.services import kb_service, lab_service, equipment_service
 
 
 SYSTEM_PROMPT = """你是智能实验室预约系统的助手，回答要简洁。
-如果下面提供了实验室资料，请依据资料回答规则、安全、文档里的开放时间说明。
+如果下面提供了实验室资料，请依据资料回答规则、安全等制度说明。
 查询当前有哪些开放实验室、某实验室有哪些设备时，必须调用工具，不要编造。
 你不能替用户提交预约，也不能直接改数据库。
 如果用户要预约，请说明去「实验室列表」选择后提交，等待管理员审核。
@@ -125,7 +125,7 @@ def chat(db:Session,data:ChatRequest):
         (item["content"] for item in reversed(history) if item["role"]=="user"),""
     )
 
-    knowledge=kb_service.search(query=question)
+    knowledge=kb_service.search_text(query=question)
     system_prompt=SYSTEM_PROMPT
     if knowledge:
         system_prompt += "\n\n以下是检索到的实验室的资料:\n"+knowledge

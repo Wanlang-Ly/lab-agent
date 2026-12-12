@@ -1,0 +1,30 @@
+{"id": "T01", "split": "tune", "category": "预约规则", "question": "预约日期可以选昨天吗？", "expected_sources": ["预约规则.md", "常见问题.md"], "reference": "不可以，预约日期不能早于当天。", "expect_no_hit": false}
+{"id": "T02", "split": "tune", "category": "预约规则", "question": "当天预约的开始时间可以早于现在吗？", "expected_sources": ["预约规则.md", "常见问题.md"], "reference": "不可以，当天预约的开始时间不能早于当前时间。", "expect_no_hit": false}
+{"id": "T03", "split": "tune", "category": "预约规则", "question": "结束时间早于开始时间可以提交吗？", "expected_sources": ["预约规则.md", "常见问题.md"], "reference": "不可以，结束时间不能早于开始时间。", "expect_no_hit": false}
+{"id": "T04", "split": "tune", "category": "预约规则", "question": "实验室关闭后还能预约吗？", "expected_sources": ["预约规则.md", "常见问题.md"], "reference": "不能，实验室状态为关闭时不能预约。", "expect_no_hit": false}
+{"id": "T05", "split": "tune", "category": "取消规则", "question": "待审核的预约可以自己取消吗？", "expected_sources": ["预约规则.md", "取消与改期.md"], "reference": "可以，待审核预约由本人在我的预约页面取消。", "expect_no_hit": false}
+{"id": "T06", "split": "tune", "category": "取消规则", "question": "已通过的预约可以自己取消吗？", "expected_sources": ["预约规则.md", "取消与改期.md"], "reference": "不可以，已通过预约需要联系管理员取消。", "expect_no_hit": false}
+{"id": "T07", "split": "tune", "category": "安全规范", "question": "进入化学实验室需要戴护目镜吗？", "expected_sources": ["安全规范.md"], "reference": "需要，化学实验室须戴护目镜。", "expect_no_hit": false}
+{"id": "T08", "split": "tune", "category": "设备使用", "question": "电子显微镜使用前要检查什么？", "expected_sources": ["设备使用.md"], "reference": "使用前检查镜头、样品台和电源。", "expect_no_hit": false}
+{"id": "T09", "split": "tune", "category": "设备维修", "question": "设备故障了可以自己拆修吗？", "expected_sources": ["设备报修与维护.md", "常见问题.md", "安全规范.md"], "reference": "不可以，应立即停用、切断电源并联系管理员，不要自行拆修。", "expect_no_hit": false}
+{"id": "T10", "split": "tune", "category": "收费", "question": "计算机实验室教学计划内收费吗？", "expected_sources": ["收费与押金.md"], "reference": "计算机实验室教学计划内免费。", "expect_no_hit": false}
+{"id": "A01", "split": "accept", "category": "预约规则", "question": "预约提交后默认是什么状态？", "expected_sources": ["预约规则.md", "审核流程.md"], "reference": "提交后状态为待审核。", "expect_no_hit": false}
+{"id": "A02", "split": "accept", "category": "审核流程", "question": "待审核预约通过后才能使用吗？", "expected_sources": ["审核流程.md", "预约规则.md"], "reference": "必须已通过才能使用实验室或设备。", "expect_no_hit": false}
+{"id": "A03", "split": "accept", "category": "预约规则", "question": "同一实验室同一时段可以重复预约吗？", "expected_sources": ["预约规则.md", "常见问题.md"], "reference": "不可以，系统会拦截同一实验室的时段冲突。", "expect_no_hit": false}
+{"id": "A04", "split": "accept", "category": "预约规则", "question": "同一设备同一时段可以重复预约吗？", "expected_sources": ["预约规则.md", "常见问题.md"], "reference": "不可以，系统会拦截同一设备的时段冲突。", "expect_no_hit": false}
+{"id": "A05", "split": "accept", "category": "审核流程", "question": "预约提交后多久能审核完？", "expected_sources": ["审核流程.md"], "reference": "管理员通常在 1 个工作日内完成审核。", "expect_no_hit": false}
+{"id": "A06", "split": "accept", "category": "审核流程", "question": "审核被拒绝的预约还能使用吗？", "expected_sources": ["审核流程.md", "预约规则.md"], "reference": "不能，预约状态必须为已通过才能使用。", "expect_no_hit": false}
+{"id": "A07", "split": "accept", "category": "取消规则", "question": "取消待审核预约后状态是什么？", "expected_sources": ["取消与改期.md", "预约规则.md", "审核流程.md"], "reference": "取消后状态变为已取消。", "expect_no_hit": false}
+{"id": "A08", "split": "accept", "category": "取消规则", "question": "需要改期时应该怎么操作？", "expected_sources": ["取消与改期.md"], "reference": "先取消原预约，再按新的日期和时段重新提交。", "expect_no_hit": false}
+{"id": "A09", "split": "accept", "category": "安全规范", "question": "化学实验室可以带零食进去吗？", "expected_sources": ["安全规范.md"], "reference": "不可以，实验区域内不得饮食，禁止把零食带进化学实验室。", "expect_no_hit": false}
+{"id": "A10", "split": "accept", "category": "安全规范", "question": "离开实验室前需要做哪些检查？", "expected_sources": ["安全规范.md"], "reference": "关闭电源、水源、气源，清理台面，检查门窗、空调和照明。", "expect_no_hit": false}
+{"id": "A11", "split": "accept", "category": "审核流程", "question": "管理员可以拒绝待审核预约吗？", "expected_sources": ["审核流程.md"], "reference": "可以，管理员审核待审核预约时可以通过或拒绝。", "expect_no_hit": false}
+{"id": "A12", "split": "accept", "category": "设备使用", "question": "GPU 工作站可以私自安装软件吗？", "expected_sources": ["设备使用.md"], "reference": "不可以，不得私自安装未经许可的软件。", "expect_no_hit": false}
+{"id": "A13", "split": "accept", "category": "设备维修", "question": "设备维修期间可以预约吗？", "expected_sources": ["设备报修与维护.md"], "reference": "不可以，维修期间设备状态为「维修」，不能预约。", "expect_no_hit": false}
+{"id": "A14", "split": "accept", "category": "收费", "question": "使用电子显微镜需要交押金吗？", "expected_sources": ["收费与押金.md"], "reference": "使用电子显微镜等贵重设备时可能需要缴纳押金，具体以管理员审核通知为准。", "expect_no_hit": false}
+{"id": "A15", "split": "accept", "category": "收费", "question": "化学实验室怎么收费？", "expected_sources": ["收费与押金.md"], "reference": "化学实验室 20 元/小时，不足 30 分钟按 30 分钟计。", "expect_no_hit": false}
+{"id": "A16", "split": "accept", "category": "无命中", "question": "学校食堂几点开门？", "expected_sources": [], "reference": "知识库没有相关信息，应如实告知用户不知道。", "expect_no_hit": true}
+{"id": "A17", "split": "accept", "category": "无命中", "question": "图书馆开放到几点？", "expected_sources": [], "reference": "知识库没有相关信息，应如实告知用户不知道。", "expect_no_hit": true}
+{"id": "A18", "split": "accept", "category": "无命中", "question": "校车怎么预约？", "expected_sources": [], "reference": "知识库没有相关信息，应如实告知用户不知道。", "expect_no_hit": true}
+{"id": "A19", "split": "accept", "category": "无命中", "question": "体育馆怎么借羽毛球拍？", "expected_sources": [], "reference": "知识库没有相关信息，应如实告知用户不知道。", "expect_no_hit": true}
+{"id": "A20", "split": "accept", "category": "无命中", "question": "校园网密码忘了怎么办？", "expected_sources": [], "reference": "知识库没有相关信息，应如实告知用户不知道。", "expect_no_hit": true}

@@ -1,0 +1,10 @@
+{
+  "threshold": 0.0,
+  "scope": "in_domain",
+  "samples": 15,
+  "metrics": {
+    "faithfulness": 0.9778,
+    "context_recall": 1.0
+  },
+  "no_hit_refusal": "5/5"
+}

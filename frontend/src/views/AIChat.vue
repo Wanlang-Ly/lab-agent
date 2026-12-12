@@ -39,6 +39,21 @@
               <div v-for="(step, i) in item.steps" :key="i">· {{ step }}</div>
             </div>
             <div v-html="parseMarkdown(item.content)"></div>
+            <!-- 本次回答检索到的知识库来源 -->
+            <div v-if="item.role === 'assistant' && item.sources?.length" class="source-box">
+              <div class="source-title">参考资料</div>
+              <div v-for="src in item.sources" :key="src.index" class="source-item">
+                <div class="source-head">
+                  <span class="source-index">[{{ src.index }}]</span>
+                  <span class="source-name">{{ src.source }}</span>
+                  <span class="source-score">相关度 {{ formatScore(src.score) }}</span>
+                </div>
+                <details class="source-detail">
+                  <summary>查看片段</summary>
+                  <p>{{ src.snippet }}</p>
+                </details>
+              </div>
+            </div>
           </div>
 
         </div>
@@ -91,7 +106,8 @@ const handleSend = async () => {
     role: 'assistant',
     content: '', // 正文：靠 token 一点点拼
     status: '正在思考…', // 当前状态文案
-    steps: [] // 过程流水，不进下次 history
+    steps: [], // 过程流水，不进下次 history
+    sources: [] // 本次回答的检索来源，不进下次 history
   })
   messages.value.push(assistant)
   const history = messages.value
@@ -115,6 +131,8 @@ const handleSend = async () => {
         if (evt.preview){
           assistant.steps.push(`输出结果${evt.preview}`)
         }
+      } else if (evt.type === 'sources') {
+        assistant.sources = evt.items || []
       } else if (evt.type === 'token') {
         assistant.content += evt.content || '' // 打字机：追加，不是覆盖
         assistant.status = '' // 开始出字后清掉「正在…」，避免叠在一起
@@ -143,6 +161,12 @@ const handleSend = async () => {
   }
 }
 
+const formatScore = (score) => {
+  const value = Number(score)
+  if (!Number.isFinite(value)) return '-'
+  return `${Math.round(value * 100)}%`
+}
+
 // 将 markdown 字符串转换为安全的 HTML 字符串
 const parseMarkdown = (text) => {
   if (!text) return ''
@@ -152,3 +176,59 @@ const parseMarkdown = (text) => {
   return DOMPurify.sanitize(rawHtml)
 }
 </script>
+
+<style scoped>
+.source-box {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed #e4e7ed;
+  font-size: 12px;
+  color: #606266;
+}
+
+.source-title {
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: #303133;
+}
+
+.source-item {
+  margin-bottom: 6px;
+}
+
+.source-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: baseline;
+}
+
+.source-index {
+  font-weight: 600;
+  color: #409eff;
+}
+
+.source-name {
+  color: #303133;
+}
+
+.source-score {
+  color: #909399;
+}
+
+.source-detail {
+  margin: 4px 0 0 18px;
+}
+
+.source-detail summary {
+  cursor: pointer;
+  color: #409eff;
+}
+
+.source-detail p {
+  margin: 4px 0 0;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  color: #606266;
+}
+</style>

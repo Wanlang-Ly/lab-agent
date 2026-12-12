@@ -1,6 +1,7 @@
 # ===== 依赖与本机运行环境（不提交） =====
 node_modules/
 .venv/
+.venv-eval/
 venv/
 __pycache__/
 *.py[cod]

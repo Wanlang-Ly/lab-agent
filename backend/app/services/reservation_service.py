@@ -140,7 +140,7 @@ async def run_expire_scan():
     """1分钟扫描一次执行业务"""
     try:
         while True:
-            await asyncio.to_thread(expire_pending_reservaitons())
+            await asyncio.to_thread(expire_pending_reservaitons)
             await asyncio.sleep(60)
     except asyncio.CancelledError:
         return
