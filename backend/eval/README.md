@@ -1,6 +1,6 @@
 # 评测说明
 
-评测分三层，互不影响主程序：
+评测分三层，另有两组不依赖大模型的回归测试；它们互不影响主程序：
 
 1. **检索评测**：只测“应该命中的文档有没有被检索到”，不调用大模型，结果确定。
 2. **问答准确率**：检索 -> 生成回答 -> 大模型裁判判对错，对应简历里的“20 条抽测准确率”。
@@ -110,6 +110,18 @@ python eval\test_tool_boundary.py
 - 未获得写权限时，创建预约工具直接拒绝。
 - 重复检索片段复用同一个引用编号。
 
+## 5. 预约回归测试（不需要大模型）
+
+```bash
+python eval\test_reservation_ownership.py
+python eval\test_reservation_lock.py
+```
+
+验证：
+
+- 预约设备时，设备必须属于所选实验室；错配会被拒绝。
+- 创建预约前会锁住目标实验室行；校验或插入失败会回滚释放锁。
+
 ## 文件说明
 
 | 文件 | 作用 |
@@ -119,5 +131,7 @@ python eval\test_tool_boundary.py
 | `eval_qa.py` | 问答准确率，需要 LLM 接口 |
 | `eval_ragas.py` | RAGAS 忠实度 / 上下文召回，独立环境 |
 | `test_tool_boundary.py` | 读写工具边界与引用编号测试 |
+| `test_reservation_ownership.py` | 设备归属校验回归 |
+| `test_reservation_lock.py` | 并发锁与回滚回归 |
 | `requirements-eval.txt` | RAGAS 评测环境依赖 |
 | `results/` | 评测输出（Markdown / JSON / CSV） |

@@ -6,7 +6,7 @@
 
 - 用户注册、登录（JWT 鉴权），支持普通用户与管理员角色
 - 实验室管理：新增、编辑、删除、查询
-- 设备管理：设备与实验室关联，预约设备时选择所属实验室；同一设备、同一实验室的时段冲突会在写入前拦截
+- 设备管理：设备与实验室关联，预约设备时选择所属实验室，后端会校验设备必须属于所选实验室；同一设备、同一实验室的时段冲突会在写入前拦截，创建预约时对实验室行加锁，避免并发双写
 - 预约管理：提交预约、管理员审核、待审核预约可取消、过期自动取消
 - 文件上传：支持图片与文档上传
 - AI 助手：基于知识库文档的检索问答（RAG），支持流式输出、工具调用与引用溯源
@@ -33,7 +33,7 @@ lab-agent/
 │   │   ├── services/   # 业务逻辑与 AI 服务
 │   │   └── utils/      # JWT、密码等工具
 │   ├── data/kb/        # 知识库文档（10 篇实验室政策）
-│   ├── eval/           # 检索 / 问答 / RAGAS 评测脚本与评测集
+│   ├── eval/           # 检索 / 问答 / RAGAS 评测脚本、评测集与回归测试
 │   ├── requirements.txt
 │   └── .env.example    # 配置模板（复制为 .env 后填写）
 └── frontend/
@@ -54,13 +54,21 @@ lab-agent/
 - **多 Agent**：只读子 Agent 的工具清单里没有写工具；写操作子 Agent 只有在用户确认后才获得写权限。
 - **引用溯源**：回答里的 `[资料N]` 对应前端「参考资料」卡片；模型漏写时后端自动补来源。
 - **知识库定位**：`backend/data/kb/` 是演示用实验室政策库，不是某所学校的官方制度；收费、违规、化学品等条款是制度说明，不代表预约系统已经实现对应功能。
-- **评测**：见 [backend/eval/README.md](backend/eval/README.md)，包含 30 条评测集、检索命中率、问答准确率和 RAGAS。
+- **评测**：见 [backend/eval/README.md](backend/eval/README.md)，包含 30 条评测集、检索命中率、问答准确率、RAGAS，以及工具边界、设备归属、并发锁的回归测试。
 
 快速跑检索评测（不需要大模型）：
 
 ```bash
 # 在项目根目录，使用你启动后端的 Python 环境
 python backend/eval/eval_retrieval.py --split accept --threshold 0.5
+```
+
+快速跑回归测试（不需要大模型）：
+
+```bash
+python backend/eval/test_tool_boundary.py
+python backend/eval/test_reservation_ownership.py
+python backend/eval/test_reservation_lock.py
 ```
 
 ### 评测结果（示例）
